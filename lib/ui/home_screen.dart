@@ -501,209 +501,217 @@ class _HomeScreenState extends State<HomeScreen> {
       color: Colors.white,
       child: Column(
         children: [
-          MouseRegion(
-            onEnter: (_) {
-              if (!_attendanceExpanded) {
-                setState(() => _attendanceExpanded = true);
-              }
-            },
-            onExit: (_) {
-              if (_attendanceExpanded) {
-                setState(() => _attendanceExpanded = false);
-              }
-            },
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: InkWell(
-                    onTap: () {},
-                    borderRadius: BorderRadius.circular(10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 10,
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.assignment_turned_in_outlined,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text("Attendance", style: w600_16Poppins()),
-                          ),
-                          Icon(
-                            _attendanceExpanded
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                            size: 18,
-                            color: Colors.grey,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                if (_attendanceExpanded) ...[
-                  _sideMenuItem(
-                    label: "Attendance Management",
-                    icon: Icons.home_outlined,
-                    index: 0,
-                  ),
-                  _sideMenuItem(
-                    label: "Employee Table",
-                    icon: Icons.person_outline,
-                    index: 1,
-                  ),
-                  _sideMenuItem(
-                    label: "Activity Tracking",
-                    icon: Icons.map_outlined,
-                    index: 2,
-                  ),
-                  _sideMenuItem(
-                    label: "Leave Management",
-                    icon: Icons.event_note_outlined,
-                    index: 3,
-                  ),
-                  _sideMenuItem(
-                    label: "CompOff Records",
-                    icon: Icons.access_time_outlined,
-                    index: 4,
-                  ),
-                ],
-              ],
-            ),
-          ),
-
-          MouseRegion(
-            onEnter: (_) {
-              if (!_leadsExpanded) {
-                setState(() => _leadsExpanded = true);
-              }
-            },
-            onExit: (_) {
-              if (_leadsExpanded) {
-                setState(() => _leadsExpanded = false);
-              }
-            },
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: InkWell(
-                    onTap: () {},
-                    borderRadius: BorderRadius.circular(10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 10,
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.work_outline, size: 18),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              "Lead Management",
-                              style: w600_16Poppins(),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  MouseRegion(
+                    onEnter: (_) {
+                      if (!_attendanceExpanded) {
+                        setState(() => _attendanceExpanded = true);
+                      }
+                    },
+                    onExit: (_) {
+                      if (_attendanceExpanded) {
+                        setState(() => _attendanceExpanded = false);
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: InkWell(
+                            onTap: () {},
+                            borderRadius: BorderRadius.circular(10),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 10,
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(
+                                    Icons.assignment_turned_in_outlined,
+                                    size: 18,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      "Attendance",
+                                      style: w600_16Poppins(),
+                                    ),
+                                  ),
+                                  Icon(
+                                    _attendanceExpanded
+                                        ? Icons.expand_less
+                                        : Icons.expand_more,
+                                    size: 18,
+                                    color: Colors.grey,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          Icon(
-                            _leadsExpanded
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                            size: 18,
-                            color: Colors.grey,
+                        ),
+                        if (_attendanceExpanded) ...[
+                          _sideMenuItem(
+                            label: "Attendance Management",
+                            icon: Icons.home_outlined,
+                            index: 0,
+                          ),
+                          _sideMenuItem(
+                            label: "Employee Table",
+                            icon: Icons.person_outline,
+                            index: 1,
+                          ),
+                          _sideMenuItem(
+                            label: "Activity Tracking",
+                            icon: Icons.map_outlined,
+                            index: 2,
+                          ),
+                          _sideMenuItem(
+                            label: "Leave Management",
+                            icon: Icons.event_note_outlined,
+                            index: 3,
+                          ),
+                          _sideMenuItem(
+                            label: "CompOff Records",
+                            icon: Icons.access_time_outlined,
+                            index: 4,
                           ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
-                ),
-                if (_leadsExpanded) ...[
-                  _sideMenuItem(
-                    label: "Assign Leads",
-                    icon: Icons.assignment_ind_outlined,
-                    index: 5,
-                  ),
-                  _sideMenuItem(
-                    label: "Leads History",
-                    icon: Icons.history_outlined,
-                    index: 6,
-                  ),
-                ],
-              ],
-            ),
-          ),
-
-          MouseRegion(
-            onEnter: (_) {
-              if (!_tasksExpanded) {
-                setState(() => _tasksExpanded = true);
-              }
-            },
-            onExit: (_) {
-              if (_tasksExpanded) {
-                setState(() => _tasksExpanded = false);
-              }
-            },
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: InkWell(
-                    onTap: () {},
-                    borderRadius: BorderRadius.circular(10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 10,
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.task_alt_outlined, size: 18),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              "Task Management",
-                              style: w600_16Poppins(),
+                  MouseRegion(
+                    onEnter: (_) {
+                      if (!_leadsExpanded) {
+                        setState(() => _leadsExpanded = true);
+                      }
+                    },
+                    onExit: (_) {
+                      if (_leadsExpanded) {
+                        setState(() => _leadsExpanded = false);
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: InkWell(
+                            onTap: () {},
+                            borderRadius: BorderRadius.circular(10),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 10,
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.work_outline, size: 18),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      "Lead Management",
+                                      style: w600_16Poppins(),
+                                    ),
+                                  ),
+                                  Icon(
+                                    _leadsExpanded
+                                        ? Icons.expand_less
+                                        : Icons.expand_more,
+                                    size: 18,
+                                    color: Colors.grey,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          Icon(
-                            _tasksExpanded
-                                ? Icons.expand_less
-                                : Icons.expand_more,
-                            size: 18,
-                            color: Colors.grey,
+                        ),
+                        if (_leadsExpanded) ...[
+                          _sideMenuItem(
+                            label: "Assign Leads",
+                            icon: Icons.assignment_ind_outlined,
+                            index: 5,
+                          ),
+                          _sideMenuItem(
+                            label: "Leads History",
+                            icon: Icons.history_outlined,
+                            index: 6,
                           ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
-                ),
-                if (_tasksExpanded) ...[
-                  _sideMenuItem(
-                    label: "Create Projects",
-                    icon: Icons.folder_open_outlined,
-                    index: 7,
-                  ),
-                  _sideMenuItem(
-                    label: "Create Tasks",
-                    icon: Icons.playlist_add_outlined,
-                    index: 8,
-                  ),
-                  _sideMenuItem(
-                    label: "Assign Tasks",
-                    icon: Icons.assignment_outlined,
-                    index: 9,
+                  MouseRegion(
+                    onEnter: (_) {
+                      if (!_tasksExpanded) {
+                        setState(() => _tasksExpanded = true);
+                      }
+                    },
+                    onExit: (_) {
+                      if (_tasksExpanded) {
+                        setState(() => _tasksExpanded = false);
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: InkWell(
+                            onTap: () {},
+                            borderRadius: BorderRadius.circular(10),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 10,
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.task_alt_outlined, size: 18),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      "Task Management",
+                                      style: w600_16Poppins(),
+                                    ),
+                                  ),
+                                  Icon(
+                                    _tasksExpanded
+                                        ? Icons.expand_less
+                                        : Icons.expand_more,
+                                    size: 18,
+                                    color: Colors.grey,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (_tasksExpanded) ...[
+                          _sideMenuItem(
+                            label: "Create Projects",
+                            icon: Icons.folder_open_outlined,
+                            index: 7,
+                          ),
+                          _sideMenuItem(
+                            label: "Create Tasks",
+                            icon: Icons.playlist_add_outlined,
+                            index: 8,
+                          ),
+                          _sideMenuItem(
+                            label: "Assign Tasks",
+                            icon: Icons.assignment_outlined,
+                            index: 9,
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ],
-              ],
+              ),
             ),
           ),
-          const Spacer(),
           IconButton(
             icon: const Icon(Icons.logout_outlined, color: Colors.grey),
             onPressed: () => logout(context),

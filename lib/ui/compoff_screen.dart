@@ -111,6 +111,78 @@ class _CompoffScreenState extends State<CompoffScreen> {
     return raw;
   }
 
+  DateTime? _tryParseDate(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return null;
+    final normalized = raw.trim().replaceFirst(" ", "T");
+    return DateTime.tryParse(normalized);
+  }
+
+  List<dynamic> _applyClientFilters(List<dynamic> records) {
+    final empCodeFilter = _empCodeController.text.trim().toLowerCase();
+    final statusFilter = _selectedStatus?.trim().toLowerCase();
+    final limitValue = int.tryParse(_limitController.text.trim());
+
+    var filtered = records.where((item) {
+      if (item is! Map) return false;
+
+      final empCode = (item["emp_code"] ?? "").toString().trim().toLowerCase();
+      final status = (item["status"] ?? "").toString().trim().toLowerCase();
+      final overtimeDate = _tryParseDate(item["overtime_date"]?.toString());
+
+      if (empCodeFilter.isNotEmpty && !empCode.contains(empCodeFilter)) {
+        return false;
+      }
+
+      if (statusFilter != null &&
+          statusFilter.isNotEmpty &&
+          status != statusFilter) {
+        return false;
+      }
+
+      if (_fromDate != null) {
+        if (overtimeDate == null) return false;
+        final fromDateOnly = DateTime(
+          _fromDate!.year,
+          _fromDate!.month,
+          _fromDate!.day,
+        );
+        final overtimeDateOnly = DateTime(
+          overtimeDate.year,
+          overtimeDate.month,
+          overtimeDate.day,
+        );
+        if (overtimeDateOnly.isBefore(fromDateOnly)) {
+          return false;
+        }
+      }
+
+      if (_toDate != null) {
+        if (overtimeDate == null) return false;
+        final toDateOnly = DateTime(
+          _toDate!.year,
+          _toDate!.month,
+          _toDate!.day,
+        );
+        final overtimeDateOnly = DateTime(
+          overtimeDate.year,
+          overtimeDate.month,
+          overtimeDate.day,
+        );
+        if (overtimeDateOnly.isAfter(toDateOnly)) {
+          return false;
+        }
+      }
+
+      return true;
+    }).toList();
+
+    if (limitValue != null && limitValue > 0 && filtered.length > limitValue) {
+      filtered = filtered.take(limitValue).toList();
+    }
+
+    return filtered;
+  }
+
   Future<void> fetchCompoffRecords() async {
     if (_fromDate != null && _toDate != null && _fromDate!.isAfter(_toDate!)) {
       setState(() {
@@ -143,9 +215,11 @@ class _CompoffScreenState extends State<CompoffScreen> {
 
       if (response.statusCode == 200 && decoded["success"] == true) {
         final data = decoded["data"] as Map<String, dynamic>? ?? {};
+        final serverRecords = (data["overtime_records"] as List?) ?? [];
+        final filteredRecords = _applyClientFilters(serverRecords);
         setState(() {
-          _records = (data["overtime_records"] as List?) ?? [];
-          _count = (data["count"] as num?)?.toInt() ?? _records.length;
+          _records = filteredRecords;
+          _count = filteredRecords.length;
         });
         return;
       }
